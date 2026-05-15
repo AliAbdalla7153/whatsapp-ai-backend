@@ -4,10 +4,9 @@ require('dotenv').config();
 let redis;
 
 try {
+  const isSsl = process.env.REDIS_URL && process.env.REDIS_URL.startsWith('rediss://');
   redis = new Redis(process.env.REDIS_URL, {
-    tls: {
-      rejectUnauthorized: false,
-    },
+    tls: isSsl ? { rejectUnauthorized: false } : undefined,
     maxRetriesPerRequest: 3,
     enableReadyCheck: false,
     lazyConnect: false,
