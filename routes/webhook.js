@@ -25,10 +25,7 @@ router.get('/', (req, res) => {
 /**
  * POST handler for Meta webhook messages.
  */
-router.post('/', (req, res) => {
-  console.log('Incoming POST to webhook');
-  console.log('Headers:', JSON.stringify(req.headers));
-  console.log('Body:', JSON.stringify(req.body));
+router.post('/', verifyWebhookSignature, (req, res) => {
   res.sendStatus(200);
 
   const body = req.body;
@@ -44,5 +41,4 @@ router.post('/', (req, res) => {
     }
   }
 });
-
 module.exports = router;
