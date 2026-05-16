@@ -25,11 +25,12 @@ router.get('/', (req, res) => {
 /**
  * POST handler for Meta webhook messages.
  */
-router.post('/', verifyWebhookSignature, (req, res) => {
-  // Immediately respond 200 OK to Meta
+router.post('/', (req, res) => {
+  console.log('Incoming POST to webhook');
+  console.log('Headers:', JSON.stringify(req.headers));
+  console.log('Body:', JSON.stringify(req.body));
   res.sendStatus(200);
 
-  // Process the message asynchronously
   const body = req.body;
 
   if (body.object) {
@@ -39,7 +40,6 @@ router.post('/', verifyWebhookSignature, (req, res) => {
       body.entry[0].changes[0].value.messages &&
       body.entry[0].changes[0].value.messages[0]
     ) {
-      // We pass the change object to the handler
       handleMessage(body.entry[0].changes[0]);
     }
   }
