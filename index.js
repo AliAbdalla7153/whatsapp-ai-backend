@@ -13,8 +13,11 @@ console.log('Token loaded:', process.env.WHATSAPP_TOKEN?.slice(0, 10) + '...');
 // Note: verifyWebhookSignature middleware requires the raw body for hash validation.
 // For simplicity, we'll use express.json() and re-stringify in the middleware.
 // In a high-traffic production app, you might use a buffer to avoid re-stringifying.
-app.use(express.json());
-
+app.use(express.json({
+  verify: (req, res, buf) => {
+    req.rawBody = buf;
+  }
+}));
 // Routes
 app.use('/webhook', webhookRoutes);
 
