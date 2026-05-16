@@ -77,7 +77,7 @@ STRICT RULES:
     const response = await openai.chat.completions.create({
       model: 'gpt-5.4-mini-2026-03-17',
       messages,
-      max_tokens: 400,
+      max_completion_tokens: 400,
       temperature: 0.4,
     });
 
