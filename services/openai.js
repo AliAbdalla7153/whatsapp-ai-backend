@@ -83,11 +83,12 @@ STRICT RULES:
 
     return response.choices[0].message.content.trim();
 
-} catch (error) {
+  } catch (error) {
     console.error('generateReply exception:', error.message);
     console.error('Full error:', JSON.stringify(error, null, 2));
     return "I'm sorry, I'm having trouble right now. Please try again in a moment.";
   }
+}
 
 async function generateEmbedding(text) {
   try {
