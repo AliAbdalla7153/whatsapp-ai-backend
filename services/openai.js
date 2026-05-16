@@ -71,10 +71,6 @@ STRICT RULES:
       { role: 'user', content: userMessage },
     ];
 
-    console.log('About to call OpenAI with model:', 'gpt-5.4-mini-2026-03-17');
-    console.log('Messages count:', messages.length);
-    console.log('System prompt length:', systemPrompt.length);
-
     const response = await openai.chat.completions.create({
       model: 'gpt-5.4-mini-2026-03-17',
       messages,
