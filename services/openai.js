@@ -70,6 +70,10 @@ STRICT RULES:
       { role: 'user', content: userMessage },
     ];
 
+    console.log('About to call OpenAI with model:', 'gpt-5.4-mini-2026-03-17');
+    console.log('Messages count:', messages.length);
+    console.log('System prompt length:', systemPrompt.length);
+
     const response = await openai.chat.completions.create({
       model: 'gpt-5.4-mini-2026-03-17',
       messages,
@@ -79,11 +83,11 @@ STRICT RULES:
 
     return response.choices[0].message.content.trim();
 
-  } catch (error) {
-    console.error('generateReply exception:', error);
+} catch (error) {
+    console.error('generateReply exception:', error.message);
+    console.error('Full error:', JSON.stringify(error, null, 2));
     return "I'm sorry, I'm having trouble right now. Please try again in a moment.";
   }
-}
 
 async function generateEmbedding(text) {
   try {
