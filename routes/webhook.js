@@ -31,13 +31,14 @@ router.post('/', verifyWebhookSignature, (req, res) => {
   const body = req.body;
 
   if (body.object) {
-    if (
-      body.entry &&
-      body.entry[0].changes &&
-      body.entry[0].changes[0].value.messages &&
-      body.entry[0].changes[0].value.messages[0]
-    ) {
-      handleMessage(body.entry[0].changes[0]);
+    const changes = body.entry?.[0]?.changes?.[0];
+    const value = changes?.value;
+
+    // Skip status updates (sent, delivered, read)
+    if (value?.statuses && !value?.messages) return;
+
+    if (value?.messages?.[0]) {
+      handleMessage(changes);
     }
   }
 });
